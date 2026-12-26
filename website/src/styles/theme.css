@@ -43,6 +43,10 @@
   padding-block: 3rem 2rem;
 }
 
+.try {
+  margin-top: 4rem;
+}
+
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));

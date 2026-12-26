@@ -19,8 +19,14 @@ service.
 
 **[Download for Windows](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Setup.exe)** ·
 [ZIP without installing](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Portable.zip) ·
-[User guide](https://mortrop.github.io/glossover/) ·
+[Try it in the browser](https://mortrop.github.io/glossover/#try-it-here) ·
+[User guide](https://mortrop.github.io/glossover/start/first-steps/) ·
 [What is new](CHANGELOG.md)
+
+How to translate [a PC game](https://mortrop.github.io/glossover/how-to/translate-pc-games/),
+[subtitles in a film](https://mortrop.github.io/glossover/how-to/translate-video-subtitles/) or
+[text that you cannot copy](https://mortrop.github.io/glossover/how-to/translate-text-in-images/),
+also [in Polish](https://mortrop.github.io/glossover/pl/).
 
 ## Features
 

@@ -42,6 +42,18 @@ public class TranslationTests
     }
 
     [Fact]
+    public async Task Puts_a_space_between_sentences_that_had_none()
+    {
+        using var translator = await FirefoxTranslator.CreateAsync(
+            "ja", "en", TestModels.Store, cancellationToken: Token);
+
+        var result = translator.Translate(["昨夜、塔の明かりが消えました。年老いた船乗りを探してください。"], Token);
+
+        Assert.Matches(@"\w\. \w", result[0]);
+        Assert.DoesNotMatch(@"\w\.\w", result[0]);
+    }
+
+    [Fact]
     public async Task Uses_own_terms_inside_sentences()
     {
         using var translator = new TermTranslator(
