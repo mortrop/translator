@@ -74,11 +74,13 @@ public sealed class SnapshotWindow : Window
         };
         Closed += (_, _) => view.CancelWork();
         Content = view;
-        Loaded += (_, _) =>
+
+        // The event Loaded can come even before this method, when the window gets its size
+        Dispatcher.BeginInvoke(() =>
         {
             WindowPlacement.MoveTopmost(Handle, _monitor);
             Activate();
             view.Focus();
-        };
+        });
     }
 }
