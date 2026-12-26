@@ -19,12 +19,22 @@ hero:
 ---
 
 import Compare from '../../components/Compare.astro';
+import TryIt from '../../components/TryIt.astro';
 
 <Compare
   beforeText="A game with a menu, a letter and subtitles in English"
   afterText="The same game with everything in Polish"
   label="Compare the original with the translation"
 />
+
+<div class="try">
+## Try it here
+
+A game in Japanese and the same two shortcuts as in the app. Its translations were prepared earlier with
+the models that Glossover uses.
+
+<TryIt />
+</div>
 
 <div class="features">
 <div>

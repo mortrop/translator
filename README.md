@@ -18,7 +18,8 @@ service.
 | ![A game with an English menu, letter and subtitles](assets/original.png) | ![The same game with everything in Polish](assets/live.png) |
 
 **[Download for Windows](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Setup.exe)** ·
-[User guide](https://mortrop.github.io/glossover/) ·
+[Try it in the browser](https://mortrop.github.io/glossover/#try-it-here) ·
+[User guide](https://mortrop.github.io/glossover/start/first-steps/) ·
 [What is new](CHANGELOG.md)
 
 How to translate [a PC game](https://mortrop.github.io/glossover/how-to/translate-pc-games/),
