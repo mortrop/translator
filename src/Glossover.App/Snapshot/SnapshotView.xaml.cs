@@ -77,6 +77,9 @@ public partial class SnapshotView : UserControl
 
     public event Action? CloseRequested;
 
+    /// <summary>A place was marked to be translated here. Relative to the picture.</summary>
+    public event Action<Target>? Chosen;
+
     /// <summary>The user wants to keep translating this place. Relative to the picture.</summary>
     public event Action<Target>? LiveRequested;
 
@@ -94,6 +97,7 @@ public partial class SnapshotView : UserControl
             return;
         }
 
+        Chosen?.Invoke(target);
         var area = _area = target.Area;
         _work.Cancel();
         _work = new CancellationTokenSource();

@@ -17,23 +17,32 @@ public sealed class SnapshotWindow : Window
     private readonly IReadOnlyList<Target> _windows;
     private readonly bool _isForLive;
     private readonly TranslatePicture _translate;
+    private readonly Target? _place;
 
+    /// <param name="monitor">The monitor to cover.</param>
+    /// <param name="picture">What is on it.</param>
+    /// <param name="languages">Shown on the toolbar.</param>
+    /// <param name="windows">Windows to choose with one click.</param>
+    /// <param name="isForLive">Only choose what to translate live.</param>
+    /// <param name="translate">Translates the marked area.</param>
+    /// <param name="place">Translated at once, without waiting for the user. In screen coordinates.</param>
     public SnapshotWindow(
         PixelRect monitor,
         ImageFrame picture,
         string languages,
         IReadOnlyList<DesktopWindow> windows,
         bool isForLive,
-        TranslatePicture translate)
+        TranslatePicture translate,
+        Target? place = null)
     {
         _monitor = monitor;
         _picture = picture;
         _languages = languages;
         _isForLive = isForLive;
         _translate = translate;
+        _place = place;
         _windows = [.. windows
-            .Select(window => new Target(
-                window.Bounds.Offset(-monitor.X, -monitor.Y).Intersect(picture.Bounds), window))
+            .Select(window => ToPicture(new Target(window.Bounds, window)))
             .Where(target => !target.Area.IsEmpty)];
 
         Title = "Glossover";
@@ -44,6 +53,9 @@ public sealed class SnapshotWindow : Window
         Topmost = true;
         Background = Brushes.Black;
     }
+
+    /// <summary>A place was marked to be translated here. In screen coordinates.</summary>
+    public event Action<Target>? Chosen;
 
     /// <summary>The user chose what to translate live. In screen coordinates.</summary>
     public event Action<Target>? LiveRequested;
@@ -70,17 +82,26 @@ public sealed class SnapshotWindow : Window
         view.LiveRequested += target =>
         {
             Close();
-            LiveRequested?.Invoke(target with { Area = target.Area.Offset(_monitor.X, _monitor.Y) });
+            LiveRequested?.Invoke(ToScreen(target));
         };
+        view.Chosen += target => Chosen?.Invoke(ToScreen(target));
         Closed += (_, _) => view.CancelWork();
         Content = view;
 
         // The event Loaded can come even before this method, when the window gets its size
-        Dispatcher.BeginInvoke(() =>
-        {
-            WindowPlacement.MoveTopmost(Handle, _monitor);
-            Activate();
-            view.Focus();
-        });
+        Dispatcher.BeginInvoke(() => Start(view));
     }
+
+    private async void Start(SnapshotView view)
+    {
+        WindowPlacement.MoveTopmost(Handle, _monitor);
+        Activate();
+        view.Focus();
+        if (_place is not null) await view.SelectAsync(ToPicture(_place));
+    }
+
+    private Target ToPicture(Target target) =>
+        target with { Area = target.CurrentArea.Offset(-_monitor.X, -_monitor.Y).Intersect(_picture.Bounds) };
+
+    private Target ToScreen(Target target) => target with { Area = target.Area.Offset(_monitor.X, _monitor.Y) };
 }

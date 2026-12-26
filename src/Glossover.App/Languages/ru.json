@@ -20,6 +20,7 @@
   "CopyFailed": "Буфер обмена занят",
   "Failed": "Не удалось перевести",
   "TranslateArea": "Перевести область",
+  "TranslateAgain": "Перевести ту же область ещё раз",
   "From": "С",
   "DetectLanguage": "Определить",
   "DetectTitle": "Определить язык",

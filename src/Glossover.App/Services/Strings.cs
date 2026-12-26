@@ -58,6 +58,7 @@ public static class Strings
     public static string CopyFailed => Get();
     public static string Failed => Get();
     public static string TranslateArea => Get();
+    public static string TranslateAgain => Get();
     public static string From => Get();
     public static string DetectLanguage => Get();
     public static string DetectTitle => Get();

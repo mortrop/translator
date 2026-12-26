@@ -37,6 +37,12 @@
                                 </DockPanel>
                                 <Border Style="{StaticResource RowLine}" />
                                 <DockPanel Style="{StaticResource Row}">
+                                    <local:ShortcutBox x:Name="AgainBox" DockPanel.Dock="Right" Style="{StaticResource ValueButton}"
+                                                       AutomationProperties.Name="{x:Static services:Strings.TranslateAgain}" />
+                                    <TextBlock Text="{x:Static services:Strings.TranslateAgain}" Style="{StaticResource Label}" />
+                                </DockPanel>
+                                <Border Style="{StaticResource RowLine}" />
+                                <DockPanel Style="{StaticResource Row}">
                                     <local:ShortcutBox x:Name="LiveBox" DockPanel.Dock="Right" Style="{StaticResource ValueButton}"
                                                        AutomationProperties.Name="{x:Static services:Strings.TranslateLive}" />
                                     <TextBlock Text="{x:Static services:Strings.TranslateLive}" Style="{StaticResource Label}" />

@@ -23,6 +23,9 @@ public sealed record Settings
 
     public Shortcut? AreaShortcut { get; init; } = new(HotkeyModifiers.Alt, Key.Q);
 
+    /// <summary>Translates the last area once more, for example the next page of a dialogue.</summary>
+    public Shortcut? AgainShortcut { get; init; } = new(HotkeyModifiers.Alt | HotkeyModifiers.Shift, Key.Q);
+
     public Shortcut? LiveShortcut { get; init; } = new(HotkeyModifiers.Alt, Key.W);
 
     public Shortcut? ReplyShortcut { get; init; } = new(HotkeyModifiers.Alt, Key.E);

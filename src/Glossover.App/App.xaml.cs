@@ -38,6 +38,7 @@ public partial class App : Application
     private NotifyIcon _icon = null!;
     private HwndSource _messages = null!;
     private Hotkey? _snapshotKey;
+    private Hotkey? _againKey;
     private Hotkey? _liveKey;
     private Hotkey? _replyKey;
     private ForegroundWatcher? _foreground;
@@ -46,6 +47,9 @@ public partial class App : Application
     private readonly TranslationHistory _history = new(TimeProvider.System);
     private SnapshotWindow? _snapshot;
     private LiveWindow? _live;
+
+    // What was marked last, to translate it again
+    private Target? _lastPlace;
 
     // The program under the live translation. Its languages may differ from the settings.
     private DesktopWindow? _liveApp;
@@ -156,6 +160,11 @@ public partial class App : Application
             handled = true;
             TakeSnapshot(isForLive: false);
         }
+        else if (_againKey?.Matches(message, wParam) == true)
+        {
+            handled = true;
+            TranslateAgain();
+        }
         else if (_liveKey?.Matches(message, wParam) == true)
         {
             handled = true;
@@ -179,14 +188,16 @@ public partial class App : Application
         _snapshotKey = Register(_settings.AreaShortcut);
         _liveKey = Register(_settings.LiveShortcut);
         _replyKey = Register(_settings.ReplyShortcut);
+        _againKey = Register(_settings.AgainShortcut);
     }
 
     private void ReleaseShortcuts()
     {
         _snapshotKey?.Dispose();
+        _againKey?.Dispose();
         _liveKey?.Dispose();
         _replyKey?.Dispose();
-        _snapshotKey = _liveKey = _replyKey = null;
+        _snapshotKey = _againKey = _liveKey = _replyKey = null;
     }
 
     private (string From, string To) LanguagesInFront() =>
@@ -194,7 +205,22 @@ public partial class App : Application
             ? (profile.From, profile.To)
             : Languages;
 
-    private void TakeSnapshot(bool isForLive)
+    private async void TranslateAgain()
+    {
+        if (_snapshot is not null)
+        {
+            _snapshot.Close();
+            await Task.Delay(CloseDelay);
+        }
+
+        // The window may have been closed, minimised or covered since then
+        var area = _lastPlace?.CurrentArea ?? default;
+        area = area.Intersect(ScreenCapture.MonitorOf(area));
+        var isInView = !area.IsEmpty && _lastPlace?.Window?.IsInView(area) != false;
+        TakeSnapshot(isForLive: false, isInView ? _lastPlace : null);
+    }
+
+    private void TakeSnapshot(bool isForLive, Target? place = null)
     {
         if (_snapshot is not null) return;
 
@@ -202,7 +228,7 @@ public partial class App : Application
 
         // Load the models while the user is still selecting
         Prepare(from, to);
-        var monitor = ScreenCapture.CurrentMonitor();
+        var monitor = place is null ? ScreenCapture.CurrentMonitor() : ScreenCapture.MonitorOf(place.CurrentArea);
         _snapshot = new SnapshotWindow(
             monitor,
             ScreenCapture.Take(monitor),
@@ -215,7 +241,9 @@ public partial class App : Application
                 Remember(result);
                 if (result.Count > 0) _tutorial?.Complete(TutorialStep.Area);
                 return result;
-            });
+            },
+            place);
+        _snapshot.Chosen += target => _lastPlace = target;
         _snapshot.Corrected += term =>
         {
             var source = _translation.Resolve(from);
@@ -585,6 +613,7 @@ public partial class App : Application
     private void ShowStatus(string status)
     {
         var taken = _snapshotKey is null ? _settings.AreaShortcut : null;
+        taken ??= _againKey is null ? _settings.AgainShortcut : null;
         taken ??= _liveKey is null ? _settings.LiveShortcut : null;
         taken ??= _replyKey is null ? _settings.ReplyShortcut : null;
         _status = taken is not null && status == Strings.Ready ? Strings.ShortcutTaken(taken.ToString()) : status;

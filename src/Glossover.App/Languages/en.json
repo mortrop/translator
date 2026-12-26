@@ -20,6 +20,7 @@
   "CopyFailed": "The clipboard is busy",
   "Failed": "The translation failed",
   "TranslateArea": "Translate area",
+  "TranslateAgain": "Translate the same area again",
   "From": "From",
   "DetectLanguage": "Detect",
   "DetectTitle": "Detect language",
