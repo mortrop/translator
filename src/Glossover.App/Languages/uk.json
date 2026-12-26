@@ -20,6 +20,7 @@
   "CopyFailed": "Буфер обміну зайнятий",
   "Failed": "Не вдалося перекласти",
   "TranslateArea": "Перекласти ділянку",
+  "TranslateAgain": "Перекласти ту саму ділянку ще раз",
   "From": "З",
   "DetectLanguage": "Визначити",
   "DetectTitle": "Визначити мову",

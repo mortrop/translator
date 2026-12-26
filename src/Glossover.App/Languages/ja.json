@@ -20,6 +20,7 @@
   "CopyFailed": "クリップボードを使用できません",
   "Failed": "翻訳できませんでした",
   "TranslateArea": "範囲を翻訳",
+  "TranslateAgain": "同じ範囲をもう一度翻訳",
   "From": "翻訳元",
   "DetectLanguage": "言語を検出",
   "DetectTitle": "言語を検出",

@@ -20,6 +20,7 @@
   "CopyFailed": "剪贴板正被占用",
   "Failed": "翻译失败",
   "TranslateArea": "翻译区域",
+  "TranslateAgain": "再次翻译同一区域",
   "From": "源语言",
   "DetectLanguage": "检测语言",
   "DetectTitle": "检测语言",

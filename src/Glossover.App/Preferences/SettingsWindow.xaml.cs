@@ -29,6 +29,7 @@ public partial class SettingsWindow : GlassWindow
         ShowApps();
 
         SetUp(AreaBox, settings.AreaShortcut, shortcut => _settings with { AreaShortcut = shortcut });
+        SetUp(AgainBox, settings.AgainShortcut, shortcut => _settings with { AgainShortcut = shortcut });
         SetUp(LiveBox, settings.LiveShortcut, shortcut => _settings with { LiveShortcut = shortcut });
         SetUp(ReplyBox, settings.ReplyShortcut, shortcut => _settings with { ReplyShortcut = shortcut });
 
@@ -91,7 +92,7 @@ public partial class SettingsWindow : GlassWindow
         box.RecordingChanged += OnRecordingChanged;
         box.Entered += shortcut =>
         {
-            var others = new[] { AreaBox, LiveBox, ReplyBox }.Where(other => other != box);
+            var others = new[] { AreaBox, AgainBox, LiveBox, ReplyBox }.Where(other => other != box);
             if (!Accept(shortcut, others.Select(other => other.Shortcut))) return;
             box.Shortcut = shortcut;
             Change(change(shortcut));

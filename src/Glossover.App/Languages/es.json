@@ -20,6 +20,7 @@
   "CopyFailed": "El portapapeles está ocupado",
   "Failed": "No se pudo traducir",
   "TranslateArea": "Traducir una zona",
+  "TranslateAgain": "Traducir la misma zona otra vez",
   "From": "De",
   "DetectLanguage": "Detectar",
   "DetectTitle": "Detectar idioma",

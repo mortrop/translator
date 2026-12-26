@@ -81,6 +81,7 @@ public sealed class SettingsTests : IDisposable
 
         Assert.Equal("de", settings.From);
         Assert.Equal("Alt+W", settings.LiveShortcut?.ToString());
+        Assert.Equal("Alt+Shift+Q", settings.AgainShortcut?.ToString());
     }
 
     [Fact]

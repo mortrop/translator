@@ -20,6 +20,7 @@
   "CopyFailed": "클립보드를 사용할 수 없습니다",
   "Failed": "번역하지 못했습니다",
   "TranslateArea": "영역 번역",
+  "TranslateAgain": "같은 영역 다시 번역",
   "From": "원본 언어",
   "DetectLanguage": "언어 감지",
   "DetectTitle": "언어 감지",
