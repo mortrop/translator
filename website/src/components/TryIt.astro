@@ -1,0 +1,702 @@
+---
+// A small game to try the shortcuts on. The translations were made with the models of the app.
+import english from '../../../src/Glossover.App/Languages/en.json';
+import polish from '../../../src/Glossover.App/Languages/pl.json';
+
+interface Props {
+  /** Show only one of the two shortcuts */
+  only?: 'area' | 'live';
+}
+
+const { only } = Astro.props;
+
+const pages = {
+  en: {
+    app: english,
+    from: 'ja',
+    to: 'en',
+    sign: [
+      ['古い港町', 'Old Port Town'],
+      ['日没後は船が出ません', 'There is no boat after sunset.'],
+    ],
+    title: ['灯台の秘密', "The Lighthouse's Secret"],
+    letter: [
+      ['昨夜、塔の明かりが消えました。', 'The lights of the tower went out last night.'],
+      ['年老いた船乗りを探して、何があったのか聞いてください。', 'Find an old sailor and ask what happened.'],
+    ],
+    accept: ['引き受ける', 'Accept'],
+    later: ['後で', 'Later.'],
+    subtitles: [
+      ['何か聞こえなかった？', 'Did you hear anything?'],
+      ['塔に誰かいる。', 'There is someone in the tower.'],
+      ['私のそばにいて、静かにして。', 'Stay close to me and be quiet.'],
+      ['嵐が来る前に着かなければならない。', 'We have to get there before the storm comes.'],
+    ],
+    help: {
+      idle: { area: 'Press Alt+Q or the button.', live: 'Press Alt+W or the button.', both: 'Press a shortcut or a button.' },
+      choosing: 'Drag over the text. A click translates the whole game.',
+      area: 'Hold Original or Space to see the text of the game.',
+      live: 'The translation follows the subtitles until you stop it.',
+    },
+    label: 'A game to try Glossover on',
+  },
+  pl: {
+    app: polish,
+    from: 'en',
+    to: 'pl',
+    sign: [
+      ['Old harbour', 'Stary port'],
+      ['Closed at night', 'Zamknięte w nocy'],
+    ],
+    title: ['The dark lighthouse', 'Ciemna latarnia'],
+    letter: [
+      ['The light in the tower went out last night.', 'Wczoraj wieczorem zgasło światło w wieży.'],
+      ['Find the old sailor and ask him what happened.', 'Znajdź starego marynarza i zapytaj go, co się stało.'],
+    ],
+    accept: ['Accept', 'Zaakceptuj'],
+    later: ['Later', 'Później'],
+    subtitles: [
+      ['Did you hear that?', 'Słyszałeś to?'],
+      ['There is someone in the tower.', 'W wieży jest ktoś.'],
+      ['Stay close to me and be quiet.', 'Trzymaj się blisko mnie i bądź cicho.'],
+      ['We have to get there before the storm.', 'Musimy się tam dostać przed burzą.'],
+    ],
+    help: {
+      idle: { area: 'Naciśnij Alt+Q albo przycisk.', live: 'Naciśnij Alt+W albo przycisk.', both: 'Naciśnij skrót albo przycisk.' },
+      choosing: 'Przeciągnij po tekście. Kliknięcie tłumaczy całą grę.',
+      area: 'Przytrzymaj Oryginał albo Spację, żeby zobaczyć tekst gry.',
+      live: 'Tłumaczenie nadąża za napisami, dopóki go nie zakończysz.',
+    },
+    label: 'Gra do wypróbowania Glossovera',
+  },
+};
+
+const page = pages[Astro.currentLocale === 'pl' ? 'pl' : 'en'];
+const { app, from, to } = page;
+const sky = `sky-${only ?? 'both'}`;
+const sea = `sea-${only ?? 'both'}`;
+const text = ([original, translation]: string[]) => ({ lang: from, 'data-original': original, 'data-translation': translation });
+const messages = {
+  ...page.help,
+  idle: page.help.idle[only ?? 'both'],
+  copied: app.Copied,
+  copyFailed: app.CopyFailed,
+  nothing: app.NothingFound,
+};
+---
+
+<try-it
+  class="not-content"
+  data-state="idle"
+  data-from={from}
+  data-to={to}
+  data-subtitles={JSON.stringify(page.subtitles)}
+  data-messages={JSON.stringify(messages)}
+>
+  <div class="scene" tabindex="-1" role="group" aria-label={page.label}>
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={sky} x2="0" y2="1">
+          <stop stop-color="#101b33" />
+          <stop offset="0.55" stop-color="#2c4a68" />
+          <stop offset="0.75" stop-color="#8d8f93" />
+        </linearGradient>
+        <linearGradient id={sea} x2="0" y2="1">
+          <stop stop-color="#38566f" />
+          <stop offset="1" stop-color="#0f1b2e" />
+        </linearGradient>
+      </defs>
+      <rect width="1280" height="720" fill={`url(#${sky})`} />
+      <circle cx="430" cy="410" r="34" fill="#f3e3c3" />
+      <path d="M700 520q90-70 190-50t170-30 220 40v60H700z" fill="#2b4159" />
+      <rect y="510" width="1280" height="210" fill={`url(#${sea})`} />
+      <path d="M400 540h60M412 556h36M396 576h72M418 596h28" stroke="#f3e3c3" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+      <path d="M0 720V560q60-50 150-46t170 60 110 146z" fill="#0c1424" />
+      <path d="m176 520 14-190h50l14 190z" fill="#d9dde2" />
+      <path d="m181 455 5-62h58l5 62z" fill="#a8463f" />
+      <path d="M182 330h66v-10h-66zm9-10h48v-34h-48zm-7-34 31-26 31 26z" fill="#1a2438" />
+      <path d="M860 590h150l-24 34h-104zm66-8V470l62 112zm-10 0v-86l-44 86z" fill="#0c1424" />
+    </svg>
+
+    <div class="sign">
+      <p {...text(page.sign[0])}>{page.sign[0][0]}</p>
+      <p {...text(page.sign[1])}>{page.sign[1][0]}</p>
+    </div>
+    <div class="letter">
+      <p class="title" {...text(page.title)}>{page.title[0]}</p>
+      {page.letter.map((line) => <p {...text(line)}>{line[0]}</p>)}
+      <div class="answers">
+        <p {...text(page.accept)}>{page.accept[0]}</p>
+        <p {...text(page.later)}>{page.later[0]}</p>
+      </div>
+    </div>
+    <p class="subtitle" {...text(page.subtitles[0])}>{page.subtitles[0][0]}</p>
+
+    <div class="frame" hidden></div>
+
+    <div class="bar" data-for="choosing" hidden>
+      <span>{app.SelectHint}</span>
+      <button type="button" data-do="whole">{app.FullScreen} <kbd>Enter</kbd></button>
+      <button type="button" data-do="stop" class="exit">{app.Cancel} <kbd>Esc</kbd></button>
+    </div>
+    <div class="bar" data-for="area" hidden>
+      <span>{from.toUpperCase()} → {to.toUpperCase()}</span>
+      <button type="button" data-do="live">{app.Live}</button>
+      <button type="button" data-do="copy">{app.Copy}</button>
+      <button type="button" data-do="peek" title={app.ShowOriginal}>{app.Original}</button>
+      <button type="button" data-do="stop" class="exit">{app.Close} <kbd>Esc</kbd></button>
+    </div>
+    <div class="bar" data-for="live" hidden>
+      <span class="on">{app.Live}</span>
+      <button type="button" data-do="toggle" aria-pressed="false">{app.Original}</button>
+      <button type="button" data-do="stop" class="exit">{app.Stop} <kbd>Alt+W</kbd></button>
+    </div>
+  </div>
+
+  <div class="controls">
+    {only !== 'live' && <button type="button" data-start="area">{app.TranslateArea} <kbd>Alt+Q</kbd></button>}
+    {only !== 'area' && <button type="button" data-start="live">{app.TranslateLive} <kbd>Alt+W</kbd></button>}
+    <p role="status">{messages.idle}</p>
+  </div>
+</try-it>
+
+<style>
+  try-it {
+    display: block;
+    margin-block: 1.5rem;
+  }
+
+  .scene {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1rem;
+    outline: none;
+    color: white;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-state='choosing'] .scene {
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .sign,
+  .letter,
+  .subtitle {
+    position: absolute;
+    font-size: clamp(0.8rem, 1.75cqi, 1.25rem);
+  }
+
+  .sign {
+    top: 12%;
+    left: 6%;
+    width: 30%;
+    padding: 1.6cqi 2cqi;
+    border-radius: 0.5rem;
+    background: #17212f;
+  }
+
+  .sign p:first-child {
+    font-size: 1.25em;
+    font-weight: 600;
+  }
+
+  .letter {
+    top: 12%;
+    right: 6%;
+    width: 52%;
+    padding: 2.4cqi 2.8cqi;
+    border-radius: 0.75rem;
+    background: #f1eadb;
+    color: #2b2620;
+  }
+
+  .letter > p {
+    margin-bottom: 0.5em;
+  }
+
+  .letter .title {
+    font-size: 1.35em;
+    font-weight: 700;
+  }
+
+  .answers {
+    display: flex;
+    gap: 0.75em;
+    margin-top: 1.1em;
+  }
+
+  .answers p {
+    padding: 0.4em 1em;
+    border-radius: 0.5rem;
+  }
+
+  .answers p:first-child {
+    background: #1f6f63;
+    color: white;
+  }
+
+  .subtitle {
+    bottom: 8%;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    padding: 0.2em 0.5em;
+    border-radius: 0.4rem;
+    font-size: clamp(1rem, 2.5cqi, 1.75rem);
+    text-align: center;
+    text-shadow: 0 0.08em 0.15em black;
+    transform: translateX(-50%);
+  }
+
+  .subtitle.translated {
+    background: #151518;
+    text-shadow: none;
+  }
+
+  /* The shadow darkens everything around the chosen place */
+  .frame {
+    position: absolute;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 200rem rgb(0 0 0 / 0.45);
+    pointer-events: none;
+  }
+
+  [data-state='live'] .frame {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+  }
+
+  .bar {
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: max-content;
+    max-width: calc(100% - 1rem);
+    padding: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 1rem;
+    background: rgb(30 30 34 / 0.94);
+    box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 0.4);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    cursor: default;
+    transform: translateX(-50%);
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  .bar span {
+    padding-inline: 0.5rem;
+  }
+
+  .on::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: #34c759;
+  }
+
+  button {
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .bar button {
+    background: rgb(255 255 255 / 0.1);
+    color: white;
+  }
+
+  .bar button:hover,
+  .bar button[aria-pressed='true'] {
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  .bar .exit {
+    background: #f2f2f4;
+    color: #1a1a1e;
+  }
+
+  .bar .exit:hover {
+    background: white;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 2px;
+  }
+
+  kbd {
+    margin-left: 0.35rem;
+    font: inherit;
+    font-size: 0.85em;
+    opacity: 0.7;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: var(--sl-text-sm);
+  }
+
+  .controls button {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+    background: var(--sl-color-accent);
+    color: white;
+  }
+
+  .controls button:hover {
+    background: #1d4ed8;
+  }
+
+  .controls p {
+    margin-left: 0.5rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  /* On a phone the letter goes under the sign */
+  @container (max-width: 36rem) {
+    .sign {
+      top: 15%;
+      width: 62%;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .letter {
+      top: 35%;
+      width: 88%;
+      padding: 0.8rem 1rem;
+    }
+
+    .bar kbd,
+    .bar[data-for='area'] span,
+    .bar[data-for='choosing'] span {
+      display: none;
+    }
+
+    .bar button {
+      padding-inline: 0.6rem;
+    }
+  }
+
+  @media (hover: none) {
+    kbd {
+      display: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .scene {
+      aspect-ratio: 4 / 5;
+    }
+
+    .controls p {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  type State = 'idle' | 'choosing' | 'area' | 'live';
+  type Mode = 'area' | 'live';
+  interface Place { left: number; top: number; right: number; bottom: number }
+
+  const lineTime = 3500;
+  const translationTime = 300;
+  const smallestDrag = 8;
+
+  class TryIt extends HTMLElement {
+    private scene = this.querySelector<HTMLElement>('.scene')!;
+    private frame = this.querySelector<HTMLElement>('.frame')!;
+    private subtitle = this.querySelector<HTMLElement>('.subtitle')!;
+    private status = this.querySelector<HTMLElement>('[role=status]')!;
+    private subtitles: [string, string][] = JSON.parse(this.dataset.subtitles!);
+    private messages: Record<string, string> = JSON.parse(this.dataset.messages!);
+    private calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    private state: State = 'idle';
+    private mode: Mode = 'area';
+    private place: Place = { left: 0, top: 0, right: 0, bottom: 0 };
+    private start?: { x: number; y: number };
+    private chosen = new Set<HTMLElement>();
+    private showsOriginal = false;
+    private visible = false;
+    private line = 0;
+    private wait = 0;
+
+    connectedCallback() {
+      this.addEventListener('click', (event) => this.onClick(event));
+      this.scene.addEventListener('pointerdown', (event) => this.onDown(event));
+      this.scene.addEventListener('pointermove', (event) => this.onMove(event));
+      this.scene.addEventListener('pointerup', (event) => this.onUp(event));
+      this.scene.addEventListener('pointercancel', () => this.cancelDrag());
+      this.addEventListener('pointerup', () => this.peek(false));
+      document.addEventListener('keydown', (event) => this.onKey(event));
+      document.addEventListener('keyup', (event) => event.code === 'Space' && this.peek(false));
+      window.addEventListener('blur', () => this.peek(false));
+      new IntersectionObserver(([entry]) => (this.visible = entry.isIntersecting), { threshold: 0.5 }).observe(this.scene);
+      new ResizeObserver(() => this.state !== 'idle' && this.stop()).observe(this.scene);
+      setInterval(() => this.nextLine(), lineTime);
+    }
+
+    private show(state: State) {
+      this.state = this.dataset.state = state;
+      this.showsOriginal = false;
+      this.frame.hidden = state === 'idle';
+      this.querySelectorAll<HTMLElement>('.bar').forEach((bar) => (bar.hidden = bar.dataset.for !== state));
+      this.querySelector('[data-do=toggle]')!.setAttribute('aria-pressed', 'false');
+      this.status.textContent = this.messages[state];
+    }
+
+    private choose(mode: Mode) {
+      this.stop();
+      this.mode = mode;
+      this.show('choosing');
+      this.mark({ left: 0, top: 0, right: 0, bottom: 0 });
+      this.scene.focus({ preventScroll: true });
+    }
+
+    private stop() {
+      clearTimeout(this.wait);
+      this.start = undefined;
+      this.chosen.clear();
+      this.write();
+      this.show('idle');
+    }
+
+    private mark(place: Place) {
+      this.place = place;
+      Object.assign(this.frame.style, {
+        left: `${place.left}px`,
+        top: `${place.top}px`,
+        width: `${place.right - place.left}px`,
+        height: `${place.bottom - place.top}px`,
+      });
+    }
+
+    private translate(place: Place) {
+      this.mark(place);
+      this.read();
+      if (this.mode === 'area' && this.chosen.size === 0) {
+        this.choose('area');
+        this.status.textContent = this.messages.nothing;
+        return;
+      }
+
+      clearTimeout(this.wait);
+      this.wait = window.setTimeout(() => {
+        this.show(this.mode);
+        if (this.mode === 'area') this.putBarUnderPlace();
+        this.write();
+      }, translationTime);
+    }
+
+    /** Finds the texts that are mostly inside the place */
+    private read() {
+      this.chosen = new Set([...this.texts()].filter((element) => this.covers(element)));
+    }
+
+    private covers(element: HTMLElement) {
+      const scene = this.scene.getBoundingClientRect();
+      const box = element.getBoundingClientRect();
+      const width = Math.min(box.right - scene.left, this.place.right) - Math.max(box.left - scene.left, this.place.left);
+      const height = Math.min(box.bottom - scene.top, this.place.bottom) - Math.max(box.top - scene.top, this.place.top);
+      return width > 0 && height > 0 && width * height > box.width * box.height * 0.4;
+    }
+
+    private write() {
+      for (const element of this.texts()) {
+        const translated = this.chosen.has(element) && !this.showsOriginal;
+        const text = translated ? element.dataset.translation! : element.dataset.original!;
+        if (element.textContent === text) continue;
+
+        // The game does not know about the translation, so its windows keep their size
+        element.style.minWidth = translated ? `${element.offsetWidth}px` : '';
+        element.style.minHeight = translated ? `${element.offsetHeight}px` : '';
+        element.textContent = text;
+        element.lang = translated ? this.dataset.to! : this.dataset.from!;
+        element.classList.toggle('translated', translated);
+      }
+    }
+
+    private texts() {
+      return this.scene.querySelectorAll<HTMLElement>('[data-translation]');
+    }
+
+    private nextLine() {
+      const runs = this.state === 'live' || (this.state === 'idle' && !this.calm);
+      if (!runs || !this.visible) return;
+
+      this.line = (this.line + 1) % this.subtitles.length;
+      const [original, translation] = this.subtitles[this.line];
+      Object.assign(this.subtitle.dataset, { original, translation });
+      this.chosen.delete(this.subtitle);
+      this.write();
+      if (this.state !== 'live' || !this.covers(this.subtitle)) return;
+
+      this.wait = window.setTimeout(() => {
+        this.chosen.add(this.subtitle);
+        this.write();
+      }, translationTime);
+    }
+
+    private putBarUnderPlace() {
+      const bar = this.querySelector<HTMLElement>('[data-for=area]')!;
+      const gap = 8;
+      const half = bar.offsetWidth / 2 + gap;
+      const middle = (this.place.left + this.place.right) / 2;
+      bar.style.left = `${Math.max(half, Math.min(this.scene.clientWidth - half, middle))}px`;
+      bar.style.top = `${Math.min(this.place.bottom + gap, this.scene.clientHeight - bar.offsetHeight - gap)}px`;
+    }
+
+    private whole(): Place {
+      return { left: 0, top: 0, right: this.scene.clientWidth, bottom: this.scene.clientHeight };
+    }
+
+    private peek(on: boolean) {
+      if (this.state !== 'area' || this.showsOriginal === on) return;
+      this.showsOriginal = on;
+      this.write();
+    }
+
+    private async copy() {
+      const text = [...this.chosen].map((element) => element.dataset.translation).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        this.status.textContent = this.messages.copied;
+      } catch {
+        this.status.textContent = this.messages.copyFailed;
+      }
+    }
+
+    private onClick(event: MouseEvent) {
+      const button = (event.target as Element).closest('button');
+      if (button?.dataset.start) this.choose(button.dataset.start as Mode);
+
+      switch (button?.dataset.do) {
+        case 'whole':
+          this.translate(this.whole());
+          break;
+        case 'live':
+          this.mode = 'live';
+          this.show('live');
+          break;
+        case 'copy':
+          this.copy();
+          break;
+        case 'toggle':
+          this.showsOriginal = !this.showsOriginal;
+          button.setAttribute('aria-pressed', String(this.showsOriginal));
+          this.write();
+          break;
+        case 'stop':
+          this.stop();
+          break;
+      }
+    }
+
+    private point(event: PointerEvent) {
+      const scene = this.scene.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(scene.width, event.clientX - scene.left)),
+        y: Math.max(0, Math.min(scene.height, event.clientY - scene.top)),
+      };
+    }
+
+    private onDown(event: PointerEvent) {
+      const button = (event.target as Element).closest('button');
+      if (button?.dataset.do === 'peek') this.peek(true);
+      if (button || this.state !== 'choosing' || event.button !== 0) return;
+      this.start = this.point(event);
+      this.scene.setPointerCapture(event.pointerId);
+    }
+
+    private onMove(event: PointerEvent) {
+      if (this.start) this.mark(this.dragged(event));
+    }
+
+    private onUp(event: PointerEvent) {
+      if (!this.start) return;
+      const place = this.dragged(event);
+      this.start = undefined;
+      const isClick = place.right - place.left < smallestDrag && place.bottom - place.top < smallestDrag;
+      this.translate(isClick ? this.whole() : place);
+    }
+
+    private cancelDrag() {
+      this.start = undefined;
+      if (this.state === 'choosing') this.mark({ left: 0, top: 0, right: 0, bottom: 0 });
+    }
+
+    private dragged(event: PointerEvent): Place {
+      const from = this.start!;
+      const to = this.point(event);
+      return {
+        left: Math.min(from.x, to.x),
+        top: Math.min(from.y, to.y),
+        right: Math.max(from.x, to.x),
+        bottom: Math.max(from.y, to.y),
+      };
+    }
+
+    private onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement;
+      if (!this.visible || target.closest('input, textarea, select, dialog, [contenteditable]')) return;
+
+      // The right Alt key writes letters such as ę and comes with Ctrl
+      if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        const mode = { KeyQ: 'area', KeyW: 'live' }[event.code] as Mode | undefined;
+        if (!mode || !this.querySelector(`[data-start=${mode}]`)) return;
+        event.preventDefault();
+        if (event.repeat) return;
+        if (mode === 'live' && this.state === 'live') this.stop();
+        else this.choose(mode);
+        return;
+      }
+
+      if (this.state === 'idle') return;
+      if (event.key === 'Escape') this.stop();
+
+      const button = target.closest<HTMLElement>('button, a');
+      if (event.key === 'Enter' && this.state === 'choosing' && !button) this.translate(this.whole());
+      if (event.code === 'Space' && this.state === 'area' && (!button || button.dataset.do === 'peek')) {
+        event.preventDefault();
+        this.peek(true);
+      }
+      if (event.ctrlKey && event.code === 'KeyC' && this.state === 'area' && getSelection()?.isCollapsed) this.copy();
+    }
+  }
+
+  customElements.define('try-it', TryIt);
+</script>
