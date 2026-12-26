@@ -46,6 +46,19 @@ name in `src/content/docs/pl`. The site is published after a change reaches `mai
   language. See below.
 - For a larger change, open an issue first, so that nobody works in vain.
 
+## Versions
+
+The number says what to expect from an update:
+
+| Version | What it brings |
+|---|---|
+| **2**.0.0 | A big change in what the app does or how it is used |
+| 1.**2**.0 | New features, together with the fixes made so far |
+| 1.1.**1** | Only fixes |
+
+A release is a tag such as `v1.1.0`. Its version is in `Directory.Build.props`, and
+`CHANGELOG.md` lists what is new and what is fixed, in words that mean something to users.
+
 ## Translating the app
 
 Every file in `src/Glossover.App/Languages` holds the texts in one language, for example
