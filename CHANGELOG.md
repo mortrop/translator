@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- There is a ZIP file for people who do not want to install anything. Its settings and models stay
+  in the same folder, and it updates itself too.
+- **Enter**, **Esc**, **Space** and **Ctrl+C** work right after **Alt+Q**. In 1.0.0 they could do nothing.
+- Sentences translated from Japanese and Chinese have a space between them, and short exclamations
+  and questions are translated better.
+
 ## 1.0.0
 
 The first public release.
