@@ -18,6 +18,7 @@ service.
 | ![A game with an English menu, letter and subtitles](assets/original.png) | ![The same game with everything in Polish](assets/live.png) |
 
 **[Download for Windows](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Setup.exe)** ·
+[ZIP without installing](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Portable.zip) ·
 [Try it in the browser](https://mortrop.github.io/glossover/#try-it-here) ·
 [User guide](https://mortrop.github.io/glossover/start/first-steps/) ·
 [What is new](CHANGELOG.md)
@@ -56,9 +57,13 @@ also [in Polish](https://mortrop.github.io/glossover/pl/).
 You need 64-bit Windows 10 (version 2004) or newer and an internet connection for
 the first use of each language.
 
-[Download the installer](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Setup.exe) and open it. It installs
-Glossover for your account and adds it to the Start menu. The installer is not signed yet, so
-Windows may show a warning: choose **More info** and then **Run anyway**.
+- **[Installer](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Setup.exe)** adds Glossover to the Start menu. It installs
+  only for your account and does not ask for administrator rights.
+- **[ZIP](https://github.com/mortrop/glossover/releases/latest/download/Glossover.App-win-Portable.zip)** needs no installing. Unpack it
+  anywhere, also on a USB drive, and open `Glossover.exe`. The settings stay in the same folder.
+
+Both update themselves. They are not signed yet, so Windows may show a warning: choose
+**More info** and then **Run anyway**.
 
 To build it yourself, see [Contributing](CONTRIBUTING.md).
 
