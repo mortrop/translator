@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using BergamotTranslatorSharp;
 using Glossover.Core.Translation;
 using Glossover.Engines.Models;
@@ -5,14 +6,17 @@ using Glossover.Engines.Models;
 namespace Glossover.Engines.Translation;
 
 /// <summary>Offline translation on the processor with the models made for Firefox.</summary>
-public sealed class FirefoxTranslator : ITranslator
+public sealed partial class FirefoxTranslator : ITranslator
 {
     private readonly Lock _lock = new();
     private readonly BlockingService _service;
+    private readonly bool _usesSpaces;
 
-    private FirefoxTranslator(string[] configs) => _service = configs.Length == 1
-        ? new BlockingService(configs[0])
-        : new BlockingService(configs[0], configs[1]);
+    private FirefoxTranslator(string[] configs, bool usesSpaces)
+    {
+        _service = configs.Length == 1 ? new BlockingService(configs[0]) : new BlockingService(configs[0], configs[1]);
+        _usesSpaces = usesSpaces;
+    }
 
     public int BatchSize => 12;
 
@@ -30,17 +34,22 @@ public sealed class FirefoxTranslator : ITranslator
 
         await store.GetAllAsync([.. route.SelectMany(model => model.Files)], progress, cancellationToken);
         return await Task.Run(
-            () => new FirefoxTranslator([.. route.Select(model => WriteConfig(model, store))]),
+            () => new FirefoxTranslator([.. route.Select(model => WriteConfig(model, store))], to is not ("ja" or "zh" or "zh_hant")),
             cancellationToken);
     }
 
     public IReadOnlyList<string> Translate(IReadOnlyList<string> texts, CancellationToken cancellationToken = default)
     {
         if (texts.Count == 0) return [];
+        if (_usesSpaces) texts = [.. texts.Select(text => EndOfSentence.Replace(text, " "))];
         lock (_lock) return [.. _service.Translate(texts)];
     }
 
     public void Dispose() => _service.Dispose();
+
+    // The engine copies what is between two sentences, and Japanese and Chinese have nothing there
+    [GeneratedRegex("(?<=[。！？])(?=[^\\s。！？…」』）”’])")]
+    private static partial Regex EndOfSentence { get; }
 
     // The engine takes its settings from a file next to the model. The models also have a list
     // of likely words that makes them faster, but it is built from all texts translated at once,
