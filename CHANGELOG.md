@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+New:
+
+- **Alt+Shift+Q** translates the same place again, for example the next page of a dialogue. It also
+  finds a window that you have moved.
+- There is a ZIP file for people who do not want to install anything. Its settings and models stay
+  in the same folder, and it updates itself too.
+
+Fixed:
+
+- **Enter**, **Esc**, **Space** and **Ctrl+C** work right after **Alt+Q**. In 1.0.0 they could do nothing.
+- Sentences translated from Japanese and Chinese have a space between them, and short exclamations
+  and questions are translated better.
+
 ## 1.0.0
 
 The first public release.
